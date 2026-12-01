@@ -1,9 +1,12 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using Serilog;
+using Serilog.Formatting.Compact;
 
 namespace BuildingBlocks.Observabality
 {
@@ -61,6 +64,17 @@ namespace BuildingBlocks.Observabality
                 );
 
             return services;
+        }
+
+        public static IHostBuilder AddCustomSerilog(this IHostBuilder host)
+        {
+            host.UseSerilog((ctx, cfg) =>
+            {
+                cfg.ReadFrom.Configuration(ctx.Configuration)
+                    .WriteTo.Console(new CompactJsonFormatter());
+            });
+
+            return host;
         }
     }
 }
