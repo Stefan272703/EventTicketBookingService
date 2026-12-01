@@ -54,6 +54,7 @@ namespace BuildingBlocks.Observabality
                 })
                 .WithMetrics(metrics =>
                     metrics
+                    .ConfigureResource(r => r.AddService(serviceName: serviceName))
                     .AddAspNetCoreInstrumentation()
                     .AddRuntimeInstrumentation()
                     .AddPrometheusExporter()
