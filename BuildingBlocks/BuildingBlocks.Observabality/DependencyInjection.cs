@@ -45,7 +45,7 @@ namespace BuildingBlocks.Observabality
                         options.Endpoint = new Uri(configuration["Otlp:Endpoint"]!);
 
                         // Выбираем протокол (http)
-                        options.Protocol = OpenTelemetry.Exporter.OtlpExportProtocol.HttpProtobuf;
+                        options.Protocol = OpenTelemetry.Exporter.OtlpExportProtocol.Grpc;
 
                         // Настройка пакетного процессора
                         // Отправка каждые 2 секунды
