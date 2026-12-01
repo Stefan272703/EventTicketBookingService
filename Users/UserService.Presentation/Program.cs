@@ -1,5 +1,6 @@
 using BuildingBlocks.Authentication;
 using BuildingBlocks.GlobalExceptionMiddleware.Middlewares;
+using BuildingBlocks.Observabality;
 using BuildingBlocks.Swagger;
 using Microsoft.EntityFrameworkCore;
 using UserService.Application;
@@ -26,6 +27,9 @@ namespace UserService.Presentation
             builder.Services.AddUserApplication();
             builder.Services.AddUserSecurity(builder.Configuration);
 
+            // Настройка OpenTelemetry с метриками(Prometheus) и трейсами(Jaeger) и названием сервиса
+            builder.Services.AddCustomOpenTelemetry(builder.Configuration, "users-service");
+
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())
@@ -48,6 +52,9 @@ namespace UserService.Presentation
 
             app.UseAuthentication();
             app.UseAuthorization();
+
+            // Доступен по /metrics
+            app.MapPrometheusScrapingEndpoint();
 
             app.MapControllers();
 
