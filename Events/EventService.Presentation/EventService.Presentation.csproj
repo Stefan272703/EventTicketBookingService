@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Authentication\BuildingBlocks.Authentication.csproj" />
     <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.GlobalExceptionMiddleware\BuildingBlocks.GlobalExceptionMiddleware.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Observabality\BuildingBlocks.Observabality.csproj" />
     <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Swagger\BuildingBlocks.Swagger.csproj" />
     <ProjectReference Include="..\EventService.Application\EventService.Application.csproj" />
     <ProjectReference Include="..\EventService.Infrastructure\EventService.Infrastructure.csproj" />
