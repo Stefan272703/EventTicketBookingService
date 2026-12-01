@@ -53,6 +53,9 @@ namespace EventService.Presentation
             // Настройка OpenTelemetry с метриками(Prometheus) и трейсами(Jaeger) и названием сервиса
             builder.Services.AddCustomOpenTelemetry(builder.Configuration, "events-service");
 
+            // Настройка Serilog
+            builder.Host.AddCustomSerilog();
+
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())
