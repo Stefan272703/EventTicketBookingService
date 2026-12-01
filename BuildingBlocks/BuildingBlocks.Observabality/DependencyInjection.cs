@@ -44,7 +44,7 @@ namespace BuildingBlocks.Observabality
                         // Указываем адрес, где запущен Jaeger в настройках appsettings.json микросервиса
                         options.Endpoint = new Uri(configuration["Otlp:Endpoint"]!);
 
-                        // Выбираем протокол (http)
+                        // Выбираем протокол (gRPC)
                         options.Protocol = OpenTelemetry.Exporter.OtlpExportProtocol.Grpc;
 
                         // Настройка пакетного процессора
