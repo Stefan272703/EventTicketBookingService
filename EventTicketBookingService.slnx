@@ -11,6 +11,7 @@
     <Project Path="BuildingBlocks/BuildingBlocks.Authentication/BuildingBlocks.Authentication.csproj" Id="5803d35c-a2ef-4a2a-8eb0-36403bdb0e6e" />
     <Project Path="BuildingBlocks/BuildingBlocks.Domain/BuildingBlocks.Domain.csproj" Id="cd558fc6-52dc-478e-97b8-2bdb1955d71a" />
     <Project Path="BuildingBlocks/BuildingBlocks.GlobalExceptionMiddleware/BuildingBlocks.GlobalExceptionMiddleware.csproj" Id="bd375211-7e39-46d5-b686-c301f95f7fbc" />
+    <Project Path="BuildingBlocks/BuildingBlocks.Observabality/BuildingBlocks.Observabality.csproj" />
     <Project Path="BuildingBlocks/BuildingBlocks.Swagger/BuildingBlocks.Swagger.csproj" Id="2cd902d4-ebac-4b50-b3cc-df5661bee6a9" />
   </Folder>
   <Folder Name="/Contracts/">
