@@ -1,6 +1,7 @@
 using BuildingBlocks.Authentication;
 using BuildingBlocks.Domain;
 using BuildingBlocks.GlobalExceptionMiddleware.Middlewares;
+using BuildingBlocks.Observabality;
 using BuildingBlocks.Swagger;
 using EventService.Application.Interfaces.Redis;
 using EventService.Infrastructure;
@@ -49,6 +50,12 @@ namespace EventService.Presentation
 
             builder.Services.AddSingleton<ICacheService, CacheService>();
 
+            // Настройка OpenTelemetry с метриками(Prometheus) и трейсами(Jaeger) и названием сервиса
+            builder.Services.AddCustomOpenTelemetry(builder.Configuration, "events-service");
+
+            // Настройка Serilog
+            builder.Host.AddCustomSerilog();
+
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())
@@ -70,6 +77,9 @@ namespace EventService.Presentation
 
             app.UseAuthentication();
             app.UseAuthorization();
+
+            // Доступен по /metrics
+            app.MapPrometheusScrapingEndpoint();
 
             app.MapControllers();
 

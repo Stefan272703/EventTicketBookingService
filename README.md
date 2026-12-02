@@ -10,9 +10,11 @@
 - Postgres
 - Kafka
 - Redis
+- Observabality (Grafana, Prometheus, Jaeger, Logging)
 
 ## Оглавление
 - [Структура проекта и назначение каждого слоя](#структура-проекта-и-назначение-каждого-слоя)
+- [Observabality. Наблюдаемость (Метрики, Трейсы, Логирование)](#observabality-наблюдаемость-метрики-трейсы-логирование))
 - [Ролевая модель и разграничение прав](#ролевая-модель-и-разграничение-прав)
 - [Инвалидация кеша и обоснование стратегии](#инвалидация-кеша-и-обоснование-стратегии)
 - [Установка и запуск контейнера docker](#установка-и-запуск-контейнера-docker)
@@ -85,6 +87,58 @@ Events участвует в роли консьюмера-подписчика 
 Скриншот. Приложение разделено на 3 микросервиса по 4 проекта в каждом согласно слоям
 
 <img width="275" height="652" alt="image" src="https://github.com/user-attachments/assets/344afdca-092a-41f4-b9e9-ef9039fd25f2" />
+
+## Observabality. Наблюдаемость (Метрики, Трейсы, Логирование)
+Observabality (наблюдаемость) - способность системы отображать своё состояние через внешние сигналы. 
+Для реализации наблюдаемости используют такие интстументы
+1. Prometheus - инструмент для сбора метрик сервисов, который позволяет рассчитать
+
+&#9679; Сколько HTTP-запросов пришло за последнюю минуту;
+
+&#9679; Сколько из них завершились ошибкой;
+
+&#9679; Сколько памяти потребляет процесс прямо сейчас;
+
+&#9679; Как долго в среднем обрабатывается один запрос.
+
+UI для просмотра активности сервисов tragets для Prometheus (доступен по http://localhost:9090/targets)
+<img width="1919" height="720" alt="image" src="https://github.com/user-attachments/assets/f173f7da-e38a-446a-b9ba-78bdeff4f52f" />
+
+UI для ввода запроса **http_server_request_duration_seconds_count** в Prometheus (доступен по ссылке http://localhost:9090/graph)
+<img width="1919" height="691" alt="image" src="https://github.com/user-attachments/assets/b9a80c31-93a1-4dc6-bfd4-55fc2d9d2712" />
+
+2. Jaeger - инструмент для распределенного трейсинга, необходимого для мониторинга и диагностики приложений, который собирает технические данные о пути прохождения запроса через все задействованные физические серверы и программные модули.
+
+Ui для Jaeger (Доступен по http://localhost:16686/)
+<img width="1919" height="914" alt="image" src="https://github.com/user-attachments/assets/44c077c6-2aef-4885-96ca-3460a1f35f15" />
+
+3. Serilog - инструмент для логирования состояния сервиса в определенный момент времени и получение информации о результатах выполнения определенного шага. Выводится результат в консольном 
+
+Для мониторинга метриков, используется дашборд в Grafana, доступный по http://localhost:3000/
+В данном дашборде реализованы такие метрики, портированные из Prometheus:
+1. Latency (p50, p95, p99)
+<img width="1600" height="608" alt="image" src="https://github.com/user-attachments/assets/3bfab5eb-d8f5-4ff1-a061-e393c196a2bf" />
+
+2. Текущее количество запросов в обработке
+<img width="806" height="291" alt="image" src="https://github.com/user-attachments/assets/abedc07b-6c4b-4856-af51-c57476d7450a" />
+
+3. Throughput (RPS)
+<img width="792" height="309" alt="image" src="https://github.com/user-attachments/assets/fa6d326e-372f-4968-b72d-dc43018cc808" />
+
+**Импорт настроек дашборда в Grafana**
+
+Для импорта дашборда в Grafana необходимо нажать на "+" справа вверху в UI Grafana и выбрать import dashboard
+<img width="394" height="157" alt="image" src="https://github.com/user-attachments/assets/187e50ad-c4a5-4cb9-b6fd-a4d8ad19b317" />
+
+Затем перетаскиваем файл Sprint-11-1796202666176.json, находящийся в корне репозитория в Upload dashboard JSON file
+<img width="761" height="661" alt="image" src="https://github.com/user-attachments/assets/d329aefd-af09-4933-979a-bc4b309cbc1e" />
+
+Далее в импорте файла надо настроить конфигурацию Prometheus с адресом http://prometheus:9090. Внизу делаем Save & Test, чтобы удостовериться, что Grafana достучался до Promeheus
+<img width="1603" height="680" alt="image" src="https://github.com/user-attachments/assets/63077e55-2710-4a24-9dc8-f56c0db91400" />
+
+В итоге ставим prometheus и нажимаем import. Чтобы отобразились данные необходимо сделать запросы API и дашборды будут отображать метрики
+<img width="715" height="567" alt="image" src="https://github.com/user-attachments/assets/3a4af47f-e45c-4f90-80da-53e636e824a7" />
+
 
 ## Ролевая модель и разграничение прав
 В приложении реализована модель User с ролями "User" и "Admin" со своими правами на отправку HTTP-запросов. Некоторые методы не требует авторизации пользователя, что дает дает доступ для таких действий как:
@@ -167,7 +221,6 @@ docker compose -f docker-compose_.yml down -v
 3) start https://localhost:7283/swagger (Users)
 4) start https://localhost:7285/swagger (Bookings)
 5) start https://localhost:7284/swagger (Events)
-
 
 ## Unit-тесты и интеграционные тесты
 Перед запуском Юнит-тестов и интеграционных тестов неободимо в первую очередь запустить Docker(см. пункт "Установка и запуск контейнера docker")
