@@ -118,10 +118,26 @@ Ui для Jaeger (Доступен по http://localhost:16686/)
 В данном дашборде реализованы такие метрики, портированные из Prometheus:
 1. Latency (p50, p95, p99)
 <img width="1600" height="608" alt="image" src="https://github.com/user-attachments/assets/3bfab5eb-d8f5-4ff1-a061-e393c196a2bf" />
+
 2. Текущее количество запросов в обработке
 <img width="806" height="291" alt="image" src="https://github.com/user-attachments/assets/abedc07b-6c4b-4856-af51-c57476d7450a" />
+
 3. Throughput (RPS)
 <img width="792" height="309" alt="image" src="https://github.com/user-attachments/assets/fa6d326e-372f-4968-b72d-dc43018cc808" />
+
+**Импорт настроек дашборда в Grafana**
+
+Для импорта дашборда в Grafana необходимо нажать на "+" справа вверху в UI Grafana и выбрать import dashboard
+<img width="394" height="157" alt="image" src="https://github.com/user-attachments/assets/187e50ad-c4a5-4cb9-b6fd-a4d8ad19b317" />
+
+Затем перетаскиваем файл Sprint-11-1796202666176.json, находящийся в корне репозитория в Upload dashboard JSON file
+<img width="761" height="661" alt="image" src="https://github.com/user-attachments/assets/d329aefd-af09-4933-979a-bc4b309cbc1e" />
+
+Далее в импорте файла надо настроить конфигурацию Prometheus с адресом http://prometheus:9090. Внизу делаем Save & Test, чтобы удостовериться, что Grafana достучался до Promeheus
+<img width="1603" height="680" alt="image" src="https://github.com/user-attachments/assets/63077e55-2710-4a24-9dc8-f56c0db91400" />
+
+В итоге ставим prometheus и нажимаем import. Чтобы отобразились данные необходимо сделать запросы API и дашборды будут отображать метрики
+<img width="715" height="567" alt="image" src="https://github.com/user-attachments/assets/3a4af47f-e45c-4f90-80da-53e636e824a7" />
 
 
 ## Ролевая модель и разграничение прав
